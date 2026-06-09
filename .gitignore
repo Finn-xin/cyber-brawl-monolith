@@ -1,0 +1,37 @@
+# Binaries
+/server
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Data
+/data/
+/uploads/
+
+# Environment & Config (contains API keys)
+.env
+*.env
+config.yaml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Go
+vendor/
+
+# Frontend
+web/node_modules/
+web/dist/
+
+# Planning docs (local only)
+task_plan.md
+findings.md
+progress.md

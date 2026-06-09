@@ -1,0 +1,45 @@
+server:
+  port: 8080
+  mode: debug
+  upload_dir: ./uploads
+
+engine:
+  prompts_dir: ./assets/core_prompts
+  skills_dir: ./assets/card_skills
+  retry_count: 2
+  upload_base_url: ${UPLOAD_BASE_URL:-http://localhost:8080}
+  nodes:
+    recognize_card:
+      provider: openai
+      model: gpt-4o
+      base_url: https://api.openai.com/v1
+      api_key: "YOUR_API_KEY_HERE"
+      max_tokens: 1024
+      temperature: 0.3
+    generate_battle:
+      provider: openai
+      model: gpt-4o
+      base_url: https://api.openai.com/v1
+      api_key: "YOUR_API_KEY_HERE"
+      max_tokens: 2048
+      temperature: 0.8
+    parse_result:
+      provider: openai
+      model: gpt-4o
+      base_url: https://api.openai.com/v1
+      api_key: "YOUR_API_KEY_HERE"
+      max_tokens: 512
+      temperature: 0.1
+
+storage:
+  sqlite_path: ./data/cyber_brawl.db
+  redis_addr: localhost:6379
+  redis_password: ""
+  redis_db: 0
+
+battle:
+  total_rounds: 6
+  base_hp: 100
+  match_score_range: 100
+  win_score: 15
+  lose_score: 10
